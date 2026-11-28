@@ -1,0 +1,61 @@
+{
+  "schemas": [
+    "toheaven_pinyin",
+    "toheaven_zhuyin",
+    "toheaven_quick"
+  ],
+  "files": {
+    "default.yaml": {
+      "bytes": 212,
+      "sha256": "1b7864021dbdae70e41095c4c55d60b52e7fb0af9978cf6fb93b0734f87fbf6a"
+    },
+    "pinyin_simp.prism.bin": {
+      "bytes": 22352,
+      "sha256": "8f6a1f2d5a7f548391581eb628a3c7703fede3c41bf0e5b60cd733f80d56ebb2"
+    },
+    "pinyin_simp.reverse.bin": {
+      "bytes": 103592,
+      "sha256": "3865501c37f899c478f229081e3b8fbdf93f397026c8ae5bd958f9dfb695fb1c"
+    },
+    "pinyin_simp.table.bin": {
+      "bytes": 1475920,
+      "sha256": "92ebf5bdee3a42302e3813183b6dcf07fff172b4f9b0709884227b96b0352b6a"
+    },
+    "toheaven_pinyin.schema.yaml": {
+      "bytes": 1167,
+      "sha256": "89c762537fe0b1a15478c13755a8ce9c2cdcc3777c62163bdb5c688cb7726dc6"
+    },
+    "toheaven_quick.prism.bin": {
+      "bytes": 1379832,
+      "sha256": "af5f4ee8c753e59f9a9bdbb8d39c96d831ebb022346079b99e494a9a7806b3a7"
+    },
+    "toheaven_quick.reverse.bin": {
+      "bytes": 231080,
+      "sha256": "dd5652dec4bd02898f3d7dde3ed50b452dcb26b20bb883928771005317f7f8d6"
+    },
+    "toheaven_quick.schema.yaml": {
+      "bytes": 1013,
+      "sha256": "de036098ff32ec90e363a7ee16d57cc8d753f04fa8e32d172075ab228d2095c8"
+    },
+    "toheaven_quick.table.bin": {
+      "bytes": 17638292,
+      "sha256": "3b6e965f5d467a38ba61871eae32f47d487dd7d5f70615fa15652adaf7468cf2"
+    },
+    "toheaven_zhuyin.prism.bin": {
+      "bytes": 359552,
+      "sha256": "cd070a5088becb56b957676014a71ad168c79ee0c4687879f127e71b0336effb"
+    },
+    "toheaven_zhuyin.reverse.bin": {
+      "bytes": 260444,
+      "sha256": "d2b95f9e5138ee7c9747be7f6b4ef14b8e582600f8f116e90031ec1074a71b4e"
+    },
+    "toheaven_zhuyin.schema.yaml": {
+      "bytes": 2147,
+      "sha256": "1e961d4aeac266b1cbb4e513b1239a9767231d950f782db7fb5b45ace8587a7a"
+    },
+    "toheaven_zhuyin.table.bin": {
+      "bytes": 17573532,
+      "sha256": "b9c9dce5288c74780722f71cd5302909f7133ca2966445aa0400cde4ad371d5a"
+    }
+  }
+}

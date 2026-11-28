@@ -1,0 +1,4 @@
+module Rime [system] {
+    header "RimeShim.h"
+    export *
+}

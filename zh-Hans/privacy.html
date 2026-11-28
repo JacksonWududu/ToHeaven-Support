@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解 Dearward 如何处理本地信件、保留的副本、个人照片邮票、支持邮件和网站访问。">
+  <title>隐私政策 — Dearward</title>
+  <link rel="icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="alternate" hreflang="en" href="../privacy.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/privacy.html">
+  <link rel="alternate" hreflang="ja" href="../ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="../ko/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="../privacy.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="../assets/app-icon.png" alt="" width="44" height="44">Dearward</a>
+    <nav class="site-nav" aria-label="主导航"><a href="support.html">支持</a><a href="privacy.html" aria-current="page">隐私政策</a><a href="terms.html">使用条款</a><a href="licenses.html">开源许可</a></nav>
+  </header>
+  <nav class="language-nav" aria-label="语言">
+    <span class="language-label">语言</span>
+    <a href="../privacy.html" lang="en" hreflang="en">English</a>
+    <a href="../zh-Hans/privacy.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a>
+    <a href="../zh-Hant/privacy.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+    <a href="../ja/privacy.html" lang="ja" hreflang="ja">日本語</a>
+    <a href="../ko/privacy.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+  <main id="main">
+    <div class="page-heading"><p class="eyebrow">你的信息</p><h1>隐私政策</h1><p class="updated">最后更新：<time datetime="2026-11-28">2026 年 11 月 28 日</time></p><p>Dearward 由 <strong>yanhao wu</strong> 开发。它是一个个人书写空间，可以写给逝去的挚爱、想念却无法再对话的人，也可以写给过去的自己。本政策说明当前 App 及相关支持页面如何处理信息。</p></div>
+    <div class="document-layout">
+      <nav class="contents" aria-label="本页目录"><p>本页目录</p><ul>
+        <li><a href="#local">App 中的信息</a></li><li><a href="#photos">相机与照片</a></li><li><a href="#removal">寄出与移除</a></li><li><a href="#backups">备份与安全</a></li><li><a href="#diagnostics">诊断信息</a></li><li><a href="#support">邮件与网站</a></li><li><a href="#choices">你的选择</a></li>
+      </ul></nav>
+      <article class="document" aria-label="隐私政策">
+        <section id="local"><h2>1. App 中的信息</h2>
+          <p>Dearward 无需注册账户。当前 App 没有由开发者控制、用于处理信件的服务器，也不会自动将你的文字或个人邮票传输给开发者。</p>
+          <p>App 在本地存储以下信息：</p>
+          <ul><li>当前草稿，包括收件人标签、正文、更新时间、所选邮票与火漆印，以及是否「保留副本」的选择。</li><li>已寄信件记录，包括内部标识符、收件人标签、寄出时间、信封装饰、邮票、火漆印及副本状态。</li><li>你选择保留副本时保存的信件正文。</li><li>个人照片邮票及其标识符、创建日期和移除状态。</li><li>内置中文键盘可能在本机学习的词语和使用频次。</li><li>偏好设置，包括 App 语言、键盘输入法、默认邮票和「声音」设置。</li></ul>
+          <p>这些信息用于恢复草稿、显示「已寄信件」、保留信封装饰，以及记住你的选择。收件人标签不会用于联系任何人。本地数据会保留至通过相应 App 控件移除，或 App 及其本地数据被删除；备份的处理方式在下文单独说明。</p>
+          <p>Dearward 的内置打字机键盘在设备上处理输入。中文和日文转换使用随 App 提供的离线词典，不会将输入文字发送给开发者或输入引擎提供者。</p>
+          <p>中文输入可能在本机保存选择过的词语和使用频次，用于调整候选顺序。当前日文输入不启用个人学习。系统或第三方键盘的数据处理方式取决于相应提供者的政策和设备设置。</p>
+        </section>
+        <section id="photos"><h2>2. 相机与照片选择</h2>
+          <p>你可以拍摄或选择一张照片，用于制作个人邮票。使用相机功能时，App 会请求相机权限。你可以拒绝授权，改为选择一张照片。</p>
+          <p>照片选择使用 Apple 的系统选择器。Dearward 会载入你选中的图像供你裁剪，并在设备上预览生成的邮票。</p>
+          <p>确认裁剪后，App 会保存一张带有纸质边框、重新渲染的邮票图像。当前实现不会将完整原始照片存入永久邮票集合，也不会自动将拍摄的照片添加到「照片」图库。原有照片仍由你的「照片」和 iCloud 设置管理。</p>
+          <p>确认后的邮票会加入「我的邮票」。之后取消信封选择，不会移除已经创建的邮票。</p>
+        </section>
+        <section id="removal"><h2>3. 寄出、焚烧与移除</h2>
+          <p>寄出是象征性的本地操作，不会将信件传输给标注的收件人。</p>
+          <p>寄出时若开启「保留副本」，正文会与信封记录分开保存。若未开启，则保留不含可阅读正文的已寄记录，并移除草稿。</p>
+          <p>丢弃草稿会移除其已保存内容。App 可能保留一个内部标识符，用于防止中断或延迟的保存操作恢复已丢弃的草稿。</p>
+          <p>确认「烧掉副本」会删除已保存的正文，并将记录标为「副本已烧毁」。收件人标签、寄出时间、信封、装饰和邮票会保留。删除会在焚烧动画结束之前完成。</p>
+          <p>丢弃草稿、不保留副本寄出或烧掉已保存的副本，不会同时清除内置中文键盘的本地学习数据。目前 App 没有单独重置词库的控件。删除 App 及其本地数据可移除这些记录；备份仍按下文说明单独处理。</p>
+          <p>移除个人邮票会将其从「我的邮票」中隐藏，并清除草稿中及默认设置中对该邮票的选择。如果已寄信件仍引用该邮票，图像和记录会保留，用于显示历史信封；否则，App 会清理其图像和记录。</p>
+        </section>
+        <section id="backups"><h2>4. 备份与安全</h2>
+          <p>App 数据保存在 App 的本地存储空间内。根据你的设置，Apple 的设备、iCloud 或电脑备份服务可能包含这些数据。Dearward 不管理或清除这些备份。<a href="https://support.apple.com/en-us/108770">Apple 提供了 iCloud 备份所包含内容的说明。</a></p>
+          <p>在 Dearward 中删除数据，不保证这些数据也会从先前的备份、截图、原始照片或 App 外的副本中移除。恢复较早的设备备份可能恢复旧的 App 数据。焚烧效果不代表经过认证的安全擦除。</p>
+          <p>请使用适当的访问控制保护设备。任何存储方式或安全措施都无法保证绝对安全。</p>
+        </section>
+        <section id="diagnostics"><h2>5. 诊断与追踪</h2>
+          <p>当前 App 不包含广告或第三方分析 SDK，也不会自动向开发者上传诊断日志。</p>
+          <p>App 可能生成有关渲染、音频、输入处理、性能和错误的技术系统日志。Apple 可能根据你的系统设置及其政策处理设备诊断信息。如果你选择向支持邮箱发送诊断资料，请先检查其中是否包含私人信息。</p>
+        </section>
+        <section id="support"><h2>6. 支持邮件与网站访问</h2>
+          <p>当你向 <a href="mailto:BloatMonster@163.com">BloatMonster@163.com</a> 发送邮件时，开发者会收到你的邮箱地址、邮件内容及发送的附件。这些信息用于回复、调查问题及处理相关请求。邮件的投递和存储也涉及相应的邮件服务提供商。</p>
+          <p>支持通信仅在处理请求、相关后续事宜及履行适用法律记录保存义务所需的期间保留。在受这些义务限制的前提下，你可以请求删除通信记录。除非必要，请避免发送信件正文或个人照片。</p>
+          <p>本支持网站不添加广告、分析或追踪 Cookie，没有联系表单，也不会使用脚本读取或上传 App 数据。</p>
+          <p>通过 GitHub Pages 访问这些页面时，GitHub 会出于安全目的记录访问者的 IP 地址。这一托管行为与 App 的本地信件存储相互独立。详情请参阅 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages 文档</a>及 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p>
+        </section>
+        <section id="choices"><h2>7. 你的选择与问题</h2>
+          <p>你可以使用 App 的丢弃草稿、烧掉副本和移除个人邮票功能管理相应数据。相机权限和备份设置可通过设备进行管理。</p>
+          <p>开发者无法远程取回或删除仅存储在你设备上的内容。如有隐私问题，或希望就此前发送给支持邮箱的信息提出请求，请通过 <a href="mailto:BloatMonster@163.com">BloatMonster@163.com</a> 联系 <strong>yanhao wu</strong>。</p>
+          <p>本政策变更时会在此发布并更新日期。若数据处理方式发生重大变化，我们会通过适当通知予以说明。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><p>Dearward · yanhao wu</p><p><a href="mailto:BloatMonster@163.com">BloatMonster@163.com</a></p></footer>
+</body>
+</html>

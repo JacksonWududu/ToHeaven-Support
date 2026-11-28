@@ -1,0 +1,10 @@
+# App-owned import wrapper; upstream dictionaries are retained without changes.
+---
+name: toheaven_quick
+version: '1.0'
+sort: by_weight
+use_preset_vocabulary: true
+import_tables:
+  - cangjie5.base
+  - quick5.supplement
+...

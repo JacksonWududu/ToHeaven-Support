@@ -1,0 +1,93 @@
+{
+  "rime": {
+    "source": "https://github.com/ghostflyby/librime-xcframework",
+    "packaging_tag": "1.17.0-pack.10.0.0",
+    "packaging_commit": "19be74c28f92d083569a27eb7ab73ae3b54b5036",
+    "upstream_version": "1.17.0",
+    "upstream_commit": "33e78140250125871856cdc5b42ddc6a5fcd3cd4",
+    "archive_sha256": "9e9923112ee9cee9bb53c25b41e51a2d7ea2ab3d91f34c7c99682224a23718ac",
+    "minimum_ios": "15.0",
+    "minimum_macos": "11.0"
+  },
+  "pinyin_simp": {
+    "source": "https://github.com/rime/rime-pinyin-simp",
+    "commit": "0c6861ef7420ee780270ca6d993d18d4101049d0",
+    "license": "Apache-2.0",
+    "source_file": "ThirdParty/Rime/source_data/pinyin_simp.dict.yaml",
+    "sha256": "e341598343a0f0f2035bb1aafc34a7f3bb7887deeecb3f60796262aaa2983e6b"
+  },
+  "opencc": {
+    "source": "https://github.com/ghostflyby/librime-xcframework/tree/1.17.0-pack.10.0.0/Sources/RimeOpenCCData/opencc",
+    "version": "1.1.9",
+    "license": "Apache-2.0",
+    "manifest_blob_sha1": "1ac8f2ef530add8ff0d6491a1b9596de75a17999",
+    "conversion": "s2t",
+    "files": {
+      "STCharacters.ocd2": "1ec2298310ca5a9151a554ea57bd86a6296ce917e4cdd1dd0884f789c477641b",
+      "STPhrases.ocd2": "74399d1754ba9d174e8ad7047b2714ec95253d213e74a7a71f890c00d90c0e2d",
+      "copyright": "b534e465949558eec2597b04f5092b5e161236a68dfbfd04d547592ac3964308",
+      "s2t.json": "710bb970e406d9c0a3dd33c609248686cf1c5578d064b7b7fc89e70fbb9ea75d"
+    }
+  },
+  "distribution_notes": "The packaging licenses and full dependency notices are retained. No Swift wrapper or upstream build scripts are vendored. Dictionary source_data is build input, not App runtime resources.",
+  "bopomofo": {
+    "source": "https://github.com/rime/rime-bopomofo",
+    "commit": "6085c9a38a4a728047862b33d67eee18aa86f3b9",
+    "files": {
+      "ThirdParty/Rime/source_data/zhuyin.yaml": "77931ab77952fdb2535f8addebc0918453e0220a50ca176380971203f14c48be",
+      "ThirdParty/Rime/source_data/upstream/bopomofo.schema.yaml": "21301f17f799c4779516d69bb9d80a343c1cc36f06cdcb8607860c80394bb8cc",
+      "ThirdParty/Rime/source_data/rime-bopomofo.AUTHORS": "c3ac3de0b37036bddf6a998e37137d76e53eff964284baab34eaa55c58718061",
+      "ThirdParty/Rime/source_data/rime-bopomofo.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "license_notes": "Repository LGPL-3.0; see retained original AUTHORS and LICENSE."
+  },
+  "terra_pinyin": {
+    "source": "https://github.com/rime/rime-terra-pinyin",
+    "commit": "723e51bc266cf9464530c1ddedb856aa18e3da34",
+    "files": {
+      "ThirdParty/Rime/source_data/terra_pinyin.dict.yaml": "2f881a239e09a61e5993e79257655f98f81c3789dc8aeea5f33477f710345b27",
+      "ThirdParty/Rime/source_data/rime-terra-pinyin.AUTHORS": "6ff0b626eb39797d5d983b66f225af0c3005495b8430f4b8bff21f37b3547ebb",
+      "ThirdParty/Rime/source_data/rime-terra-pinyin.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "license_notes": "Repository LGPL-3.0; dictionary header also identifies CC-CEDICT / CC-BY-SA-3.0."
+  },
+  "quick": {
+    "source": "https://github.com/rime/rime-quick",
+    "commit": "207d1efcc0dc9574510b61be861544edcf993736",
+    "files": {
+      "ThirdParty/Rime/source_data/upstream/quick5.dict.yaml": "47dee37657c75afce60b3c65e650dbcbd4df39e4a7aecba7153ab56649632cd0",
+      "ThirdParty/Rime/source_data/quick5.supplement.dict.yaml": "c7e38622084f4be1c64a240f64e41ec5571da22563e60ea14028945e3f76a4b7",
+      "ThirdParty/Rime/source_data/upstream/quick5.schema.yaml": "f890706cde4776e2fdc800cf1d7ba40f24a33d33ae814fd03564dc5f773b82ed",
+      "ThirdParty/Rime/source_data/rime-quick.AUTHORS": "b6b8569734aa9f2363bfad23d4f848ca88aee2aca8e592188202eca52676f5c0",
+      "ThirdParty/Rime/source_data/rime-quick.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "license_notes": "Repository LGPL-3.0; see retained original AUTHORS and LICENSE."
+  },
+  "cangjie": {
+    "source": "https://github.com/rime/rime-cangjie",
+    "commit": "fcb3d7dd94ac1304663d575727d24d8107f6b082",
+    "files": {
+      "ThirdParty/Rime/source_data/cangjie5.base.dict.yaml": "0b7a801720bbf04cea06c55577c159e2e67b9bbb763bf00026a8520497772799",
+      "ThirdParty/Rime/source_data/rime-cangjie.AUTHORS": "fdc15be409ae8776d516385da6f9e021b49f98fa58d3c610c11227f0d8ba35bb",
+      "ThirdParty/Rime/source_data/rime-cangjie.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "license_notes": "Repository LGPL-3.0; cangjie5.base.dict.yaml additionally states License: GPL without a version."
+  },
+  "essay": {
+    "source": "https://github.com/rime/rime-essay",
+    "commit": "d95eeae056df429ecf993038c325a216f0b28c5b",
+    "files": {
+      "ThirdParty/Rime/source_data/essay.txt": "e7068093fad10a6d86b3a68f1067df474a01383b212bfa9836c6b99adac26ecb",
+      "ThirdParty/Rime/source_data/rime-essay.AUTHORS": "4ab2f81451ff4819f2b0e346583b49cee37aec72a01f8ecd96be1711c4204b75",
+      "ThirdParty/Rime/source_data/rime-essay.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "license_notes": "Repository LGPL-3.0; refined LGPL, Apache-2.0 and CC0 sources listed by upstream AUTHORS."
+  },
+  "license_texts": {
+    "GPL-3.0": {
+      "source": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "reused_local_copy": "/opt/homebrew/Cellar/ffmpeg/8.1.2_1/COPYING.GPLv3",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/azooKey/AzooKeyKanaKanjiConverter",
+  "tag": "v0.11.2",
+  "commit": "80b8204f1cdfb364bb2ed355cf52c7ebb2519a0c",
+  "archive_sha256": "76cb3be16b91680b1ca31982dd65bc380ce0df1db46bda72e0b36e8a32e771c0",
+  "dictionary": {
+    "repository": "https://github.com/azooKey/azooKey_dictionary_storage",
+    "commit": "832fbb0d3039dfaa4b2183956f3d96f6b07eec4d",
+    "archive_sha256": "45cb0da8f1a24e32c06712ad1d5525fb6ce86e3a2ddf1f63fb644444a4806c96",
+    "runtime_bytes": 25593074
+  },
+  "swift_dependencies": [
+    {
+      "identity": "jinja",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/johnmai-dev/Jinja",
+      "state": {
+        "revision": "31c4dd39bcdc07eaa42a384bdc88ea599022b800",
+        "version": "1.1.2"
+      }
+    },
+    {
+      "identity": "swift-algorithms",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-algorithms",
+      "state": {
+        "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+        "version": "1.2.1"
+      }
+    },
+    {
+      "identity": "swift-collections",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-collections",
+      "state": {
+        "revision": "671108c96644956dddcd89dd59c203dcdb36cec7",
+        "version": "1.1.4"
+      }
+    },
+    {
+      "identity": "swift-numerics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-numerics.git",
+      "state": {
+        "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version": "1.1.1"
+      }
+    },
+    {
+      "identity": "swift-tokenizers",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ensan-hcl/swift-tokenizers",
+      "state": {
+        "revision": "4a606f66e0cc4d7d9f0197649e812f7fc86a4c34",
+        "version": "0.0.1"
+      }
+    }
+  ],
+  "build_changes": [
+    "Local Package.swift builds only converter, SwiftUtils and EfficientNGram with fixed ordinary dependencies; upstream manifest retained as Package.upstream.swift.",
+    "No Zenzai traits, model weights, llama framework, SwiftyMarisa or emoji dictionary are included."
+  ]
+}

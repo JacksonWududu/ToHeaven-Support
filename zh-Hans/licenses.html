@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dearward 内置打字机键盘使用的第三方开源组件、版权声明、修改说明、对应词库源码与完整许可协议全文。">
+  <title>开源许可 — Dearward</title>
+  <link rel="icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="alternate" hreflang="en" href="../licenses.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/licenses.html">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/licenses.html">
+  <link rel="alternate" hreflang="ja" href="../ja/licenses.html">
+  <link rel="alternate" hreflang="ko" href="../ko/licenses.html">
+  <link rel="alternate" hreflang="x-default" href="../licenses.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="../assets/app-icon.png" alt="" width="44" height="44">Dearward</a>
+    <nav class="site-nav" aria-label="主导航"><a href="support.html">支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">使用条款</a><a href="licenses.html" aria-current="page">开源许可</a></nav>
+  </header>
+  <nav class="language-nav" aria-label="语言">
+    <span class="language-label">语言</span>
+    <a href="../licenses.html" lang="en" hreflang="en">English</a>
+    <a href="../zh-Hans/licenses.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a>
+    <a href="../zh-Hant/licenses.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+    <a href="../ja/licenses.html" lang="ja" hreflang="ja">日本語</a>
+    <a href="../ko/licenses.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+  <main id="main">
+    <div class="page-heading"><p class="eyebrow">第三方开源组件</p><h1>开源许可</h1><p class="updated">最后更新：<time datetime="2026-11-28">2026 年 11 月 28 日</time></p><p>Dearward 由 <strong>yanhao wu</strong> 开发。应用内置的可选打字机键盘使用本地开源输入引擎与离线词库。本页列出全部相关组件、版权方、许可证、固定版本/commit、修改说明，以及对应词库源码与完整许可协议全文链接。</p></div>
+    <div class="document-layout">
+      <nav class="contents" aria-label="本页目录"><p>本页目录</p><ul>
+        <li><a href="#source">派生源码与修改说明</a></li><li><a href="#chinese">中文输入引擎与词库</a></li><li><a href="#japanese">日文输入引擎与依赖</a></li><li><a href="#texts">完整许可协议全文</a></li>
+      </ul></nav>
+      <article class="document" aria-label="开源许可">
+        <section id="source"><h2>1. 派生词库源码与修改说明</h2>
+          <p>Dearward 随安装包离线分发预编译的只读中文词表（<code>.bin</code>）与日文主词库。生成这些中文词表所对应的派生 Rime 方案、包装词典、上游原件、构库脚本与许可声明均公开在本仓库的 <code>keyboard-data/</code> 目录中（不含 App 专有业务源码）。</p>
+          <p><strong>修改说明（2026-11-27）：</strong></p>
+          <ul>
+            <li><strong>Rime 输入方案</strong>（<code>toheaven_pinyin.schema.yaml</code>、<code>toheaven_zhuyin.schema.yaml</code>、<code>toheaven_quick.schema.yaml</code>）：移除了桌面快捷键、反查与可选语法模型；保留官方大千注音拼写代数与声调映射（<code>zhuyin.yaml</code>）以及速成首尾取码规则（<code>quick5</code>）；速成 Z 键帽显示为「重」；采用 <code>express_editor</code> 并将 <code>speller</code> 置于 <code>selector</code> 之前以配合宿主界面选词。</li>
+            <li><strong>包装词典</strong>（<code>toheaven_zhuyin.dict.yaml</code>、<code>toheaven_quick.dict.yaml</code>）：通过两份极简应用包装词典原样导入上游词表（<code>terra_pinyin</code>、<code>cangjie5.base</code>、<code>quick5.supplement</code>）与共享词频（<code>essay.txt</code>），未修改任何上游词条。</li>
+            <li><strong>AzooKey 本地 Package 清单</strong>（<code>Package.swift</code>）：仅构建普通词典转换模块（<code>KanaKanjiConverterModule</code>、<code>SwiftUtils</code>、<code>EfficientNGram</code>），不包含神经模型权重、<code>llama.cpp</code>、命令行工具或表情词库；上游原始清单保留为 <code>Package.upstream.swift</code>。</li>
+          </ul>
+          <p><a class="contact-button" href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">在 GitHub 查看 keyboard-data 源码目录</a></p>
+          <p>也可以直接访问本站点中的主要对应源文件：</p>
+          <ul class="notice-links">
+            <li><a href="../keyboard-data/README.md"><code>keyboard-data/README.md</code></a></li>
+            <li><a href="../keyboard-data/Scripts/build-rime-resources.py"><code>Scripts/build-rime-resources.py</code></a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/default.yaml"><code>default.yaml</code></a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/toheaven_pinyin.schema.yaml"><code>toheaven_pinyin.schema.yaml</code></a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/toheaven_zhuyin.schema.yaml"><code>toheaven_zhuyin.schema.yaml</code></a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/toheaven_quick.schema.yaml"><code>toheaven_quick.schema.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/toheaven_zhuyin.dict.yaml"><code>toheaven_zhuyin.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/toheaven_quick.dict.yaml"><code>toheaven_quick.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/zhuyin.yaml"><code>zhuyin.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/terra_pinyin.dict.yaml"><code>terra_pinyin.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/cangjie5.base.dict.yaml"><code>cangjie5.base.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/quick5.supplement.dict.yaml"><code>quick5.supplement.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/essay.txt"><code>essay.txt</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/pinyin_simp.dict.yaml"><code>pinyin_simp.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/upstream/bopomofo.schema.yaml"><code>upstream/bopomofo.schema.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/upstream/quick5.schema.yaml"><code>upstream/quick5.schema.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/upstream/quick5.dict.yaml"><code>upstream/quick5.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/versions.json"><code>ThirdParty/Rime/versions.json</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/AzooKey/Package.swift"><code>ThirdParty/AzooKey/Package.swift</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/AzooKey/ToHeaven-vendor.json"><code>ThirdParty/AzooKey/ToHeaven-vendor.json</code></a></li>
+          </ul>
+        </section>
+        <section id="chinese"><h2>2. 中文输入引擎与词库（Rime 与 OpenCC）</h2>
+          <div class="component-item">
+            <h3>librime &amp; librime-xcframework</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>BSD-3-Clause (merged plugins BSD-3-Clause; static C++ dependencies BSD / MIT / Apache-2.0 / BSL-1.0)</dd>
+              <dt>版权方</dt><dd>Copyright (c) 2014 RIME Developers; librime-xcframework contributors; librime-lua Developers; Susumu Yata; Nemanja Trifunovic; and bundled library authors</dd>
+              <dt>固定版本 / Commit</dt><dd><code>librime 1.17.0 (33e78140250125871856cdc5b42ddc6a5fcd3cd4) · packaging 1.17.0-pack.10.0.0 (19be74c28f92d083569a27eb7ab73ae3b54b5036)</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/librime">github.com/rime/librime</a> · <a href="https://github.com/ghostflyby/librime-xcframework/releases/tag/1.17.0-pack.10.0.0">ghostflyby/librime-xcframework (1.17.0-pack.10.0.0)</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Statically linked Chinese input engine. Merged plugins: librime-lua, librime-octagram (relicensed BSD-3-Clause in July 2026), librime-predict, logsink, varpage. Bundled C++ deps: Boost, OpenCC, LevelDB, marisa-trie (BSD-2-Clause), darts-clone (BSD-2/3-Clause), utf8-cpp, yaml-cpp, Lua 5.5, glog, gflags, RapidJSON, tclap.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/LICENSE.txt">LICENSE.txt (BSD-3-Clause)</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-pinyin-simp</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>Apache-2.0</dd>
+              <dt>版权方</dt><dd>Gong Chen / 佛振; derived from Android Pinyin IME</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit 0c6861ef7420ee780270ca6d993d18d4101049d0</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-pinyin-simp">github.com/rime/rime-pinyin-simp</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Simplified Pinyin dictionary compiled offline for toheaven_pinyin.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/pinyin-simp.LICENSE.txt">pinyin-simp.LICENSE.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/pinyin-simp.AUTHORS">pinyin-simp.AUTHORS</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>OpenCC (s2t conversion data)</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>Apache-2.0</dd>
+              <dt>版权方</dt><dd>BYVoid / OpenCC Contributors</dd>
+              <dt>固定版本 / Commit</dt><dd><code>1.1.9 (s2t.json, STPhrases.ocd2, STCharacters.ocd2)</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/BYVoid/OpenCC">github.com/BYVoid/OpenCC</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Simplified-to-Traditional Chinese candidate conversion tables paired with OpenCC 1.1.9.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/opencc/copyright">opencc/copyright (Apache-2.0)</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-bopomofo</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>LGPL-3.0</dd>
+              <dt>版权方</dt><dd>Gong Chen / 佛振</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit 6085c9a38a4a728047862b33d67eee18aa86f3b9</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-bopomofo">github.com/rime/rime-bopomofo</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Da-Chien Zhuyin spelling algebra and tone mapping used by toheaven_zhuyin.schema.yaml.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.LICENSE">rime-bopomofo.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.AUTHORS">rime-bopomofo.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-terra-pinyin</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>LGPL-3.0 · CC-BY-SA-3.0 (CC-CEDICT)</dd>
+              <dt>版权方</dt><dd>Gong Chen / 佛振, Kunki Chiu; references CC-CEDICT published by MDBG (https://cc-cedict.org/wiki/)</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit 723e51bc266cf9464530c1ddedb856aa18e3da34</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-terra-pinyin">github.com/rime/rime-terra-pinyin</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Toned dictionary imported unmodified by toheaven_zhuyin.dict.yaml and compiled offline; retains CC-CEDICT / CC-BY-SA-3.0 notice.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-terra-pinyin.LICENSE">rime-terra-pinyin.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-terra-pinyin.AUTHORS">rime-terra-pinyin.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-quick</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>LGPL-3.0</dd>
+              <dt>版权方</dt><dd>Gong Chen / 佛振; derived from ibus-table by acevery (Yu Yuwei) and original work by Chu Bong-Foo / 朱邦復 (Public Domain)</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit 207d1efcc0dc9574510b61be861544edcf993736</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-quick">github.com/rime/rime-quick</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Quick head/tail derivation rules and quick5.supplement table imported unmodified by toheaven_quick; Z legend displayed as “重”.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-quick.LICENSE">rime-quick.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-quick.AUTHORS">rime-quick.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-cangjie</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>LGPL-3.0 (repository) · GPL (cangjie5.base.dict.yaml header)</dd>
+              <dt>版权方</dt><dd>Five Cangjie Century (www.chinesecj.com), Xi Yuan / 惜緣, Gong Chen / 佛振; derived from ibus-table by acevery and original work by Chu Bong-Foo / 朱邦復 (Public Domain)</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit fcb3d7dd94ac1304663d575727d24d8107f6b082</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-cangjie">github.com/rime/rime-cangjie</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Base Cangjie 5 single-character table imported unmodified by toheaven_quick.dict.yaml. Both the repository LGPL-3.0 notice and the file header&#x27;s “License: GPL” statement are preserved verbatim.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-cangjie.LICENSE">rime-cangjie.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-cangjie.AUTHORS">rime-cangjie.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>rime-essay</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>LGPL-3.0 (refined Chewing LGPL, OpenCC Apache-2.0, Android Pinyin IME Apache-2.0, moedict.tw CC0-1.0)</dd>
+              <dt>版权方</dt><dd>Gong Chen / 佛振, Kunki Chiu, ksqsf</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit d95eeae056df429ecf993038c325a216f0b28c5b</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/rime/rime-essay">github.com/rime/rime-essay</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Shared preset vocabulary and word frequencies used unmodified when compiling toheaven_zhuyin and toheaven_quick.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-essay.LICENSE">rime-essay.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-essay.AUTHORS">rime-essay.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+        </section>
+        <section id="japanese"><h2>3. 日文输入引擎、词库与 Swift 依赖</h2>
+          <div class="component-item">
+            <h3>AzooKeyKanaKanjiConverter</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>MIT</dd>
+              <dt>版权方</dt><dd>Copyright (c) 2023 Miwa / Ensan</dd>
+              <dt>固定版本 / Commit</dt><dd><code>v0.11.2 (80b8204f1cdfb364bb2ed355cf52c7ebb2519a0c)</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/azooKey/AzooKeyKanaKanjiConverter">github.com/azooKey/AzooKeyKanaKanjiConverter</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Japanese romaji-to-kana and kana-kanji conversion engine in ordinary dictionary mode (no neural weights or personal learning).</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/AzooKeyKanaKanjiConverter.LICENSE">AzooKeyKanaKanjiConverter.LICENSE (MIT)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/THIRD-PARTY-NOTICES.md">Japanese THIRD-PARTY-NOTICES.md</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>azooKey_dictionary_storage</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>Apache-2.0</dd>
+              <dt>版权方</dt><dd>Copyright 2024 Miwa / ensan</dd>
+              <dt>固定版本 / Commit</dt><dd><code>commit 832fbb0d3039dfaa4b2183956f3d96f6b07eec4d</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/azooKey/azooKey_dictionary_storage">github.com/azooKey/azooKey_dictionary_storage</a></dd>
+              <dt>说明</dt><dd>Offline Japanese main conversion dictionary bundled read-only with the app.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/azooKey_dictionary_storage.LICENSE">azooKey_dictionary_storage.LICENSE (Apache-2.0)</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>Swift Package Dependencies (AzooKey)</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>Apache-2.0 · MIT</dd>
+              <dt>版权方</dt><dd>Apple Inc. (swift-algorithms 1.2.1, swift-collections 1.1.4, swift-numerics 1.1.1); Hugging Face SAS / ensan-hcl (swift-tokenizers 0.0.1); John Mai (Jinja 1.1.2)</dd>
+              <dt>固定版本 / Commit</dt><dd><code>swift-algorithms 1.2.1 · swift-collections 1.1.4 · swift-numerics 1.1.1 · swift-tokenizers 0.0.1 · Jinja 1.1.2</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://github.com/apple/swift-algorithms">swift-algorithms</a> · <a href="https://github.com/apple/swift-collections">swift-collections</a> · <a href="https://github.com/apple/swift-numerics">swift-numerics</a> · <a href="https://github.com/ensan-hcl/swift-tokenizers">swift-tokenizers</a> · <a href="https://github.com/johnmai-dev/Jinja">Jinja</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Compiled Swift package dependencies pinned in ThirdParty/AzooKey/ToHeaven-vendor.json.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-algorithms.LICENSE.txt">swift-algorithms (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-collections.LICENSE.txt">swift-collections (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-numerics.LICENSE.txt">swift-numerics (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-tokenizers.LICENSE">swift-tokenizers (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/Jinja.LICENSE">Jinja (MIT)</a></li></ul></dd>
+            </dl>
+          </div>
+          <div class="component-item">
+            <h3>ku-nlp/gpt2-small-japanese-char (Tokenizer Files)</h3>
+            <dl class="license-meta">
+              <dt>许可证</dt><dd>CC-BY-SA-4.0</dd>
+              <dt>版权方</dt><dd>Kyoto University NLP Lab (ku-nlp)</dd>
+              <dt>固定版本 / Commit</dt><dd><code>Unchanged tokenizer configuration bundled via AzooKey v0.11.2 (no neural model weights)</code></dd>
+              <dt>上游源码地址</dt><dd><a href="https://huggingface.co/ku-nlp/gpt2-small-japanese-char">huggingface.co/ku-nlp/gpt2-small-japanese-char</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></dd>
+            <dt>派生源码地址</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+              <dt>说明</dt><dd>Unmodified tokenizer files bundled by AzooKey&#x27;s EfficientNGram module. No neural model weights are bundled, downloaded, or loaded.</dd>
+              <dt>保留声明文件</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/THIRD-PARTY-NOTICES.md">Japanese THIRD-PARTY-NOTICES.md</a></li><li><a href="../keyboard-data/ThirdParty/AzooKey/tokenizer/tokenizer_config.json">tokenizer_config.json</a></li></ul></dd>
+            </dl>
+          </div>
+        </section>
+        <section id="texts"><h2>4. 完整许可协议全文与随包声明</h2>
+          <p>GNU GPL v3.0、GNU LGPL v3.0、Apache-2.0、BSD-3-Clause、MIT 全文以及上游 <code>AUTHORS</code> 与静态链接的 C++ 依赖库声明均原样保存在安装包和以下链接中：</p>
+          <ul>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GNU General Public License v3.0 (GPL-3.0.txt)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.LICENSE">GNU Lesser General Public License v3.0 (LGPL-3.0)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">Rime Data Notices &amp; Modifications (DATA_NOTICES.md)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/THIRD_PARTY_NOTICES.md">librime &amp; Merged Plugins Notices (THIRD_PARTY_NOTICES.md)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/LICENSE.txt">librime-xcframework BSD-3-Clause License (LICENSE.txt)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/opencc/copyright">OpenCC 1.1.9 Apache-2.0 License (opencc/copyright)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/THIRD-PARTY-NOTICES.md">Japanese Keyboard Notices (THIRD-PARTY-NOTICES.md)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/AzooKeyKanaKanjiConverter.LICENSE">AzooKeyKanaKanjiConverter MIT License</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/azooKey_dictionary_storage.LICENSE">azooKey_dictionary_storage Apache-2.0 License</a></li>
+          </ul>
+          <details>
+            <summary>查看 librime 内静态链接的全部 C++ 依赖库声明（plugins、librime、vcpkg）</summary>
+            <p><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices">在 GitHub 浏览完整 third-party-notices 目录</a></p>
+            <ul class="notice-links">
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/plugins/lua.txt"><code>plugins/lua</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/plugins/octagram.txt"><code>plugins/octagram</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/plugins/predict.txt"><code>plugins/predict</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/librime/darts-clone.txt"><code>librime/darts-clone</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/librime/utf8-cpp.txt"><code>librime/utf8-cpp</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-algorithm.txt"><code>vcpkg/boost-algorithm</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-array.txt"><code>vcpkg/boost-array</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-assert.txt"><code>vcpkg/boost-assert</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-bind.txt"><code>vcpkg/boost-bind</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-cmake.txt"><code>vcpkg/boost-cmake</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-concept-check.txt"><code>vcpkg/boost-concept-check</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-config.txt"><code>vcpkg/boost-config</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-container-hash.txt"><code>vcpkg/boost-container-hash</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-container.txt"><code>vcpkg/boost-container</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-conversion.txt"><code>vcpkg/boost-conversion</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-core.txt"><code>vcpkg/boost-core</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-crc.txt"><code>vcpkg/boost-crc</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-describe.txt"><code>vcpkg/boost-describe</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-detail.txt"><code>vcpkg/boost-detail</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-exception.txt"><code>vcpkg/boost-exception</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-function-types.txt"><code>vcpkg/boost-function-types</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-function.txt"><code>vcpkg/boost-function</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-functional.txt"><code>vcpkg/boost-functional</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-fusion.txt"><code>vcpkg/boost-fusion</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-headers.txt"><code>vcpkg/boost-headers</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-integer.txt"><code>vcpkg/boost-integer</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-interprocess.txt"><code>vcpkg/boost-interprocess</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-intrusive.txt"><code>vcpkg/boost-intrusive</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-io.txt"><code>vcpkg/boost-io</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-iterator.txt"><code>vcpkg/boost-iterator</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-move.txt"><code>vcpkg/boost-move</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-mp11.txt"><code>vcpkg/boost-mp11</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-mpl.txt"><code>vcpkg/boost-mpl</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-optional.txt"><code>vcpkg/boost-optional</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-parameter.txt"><code>vcpkg/boost-parameter</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-predef.txt"><code>vcpkg/boost-predef</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-preprocessor.txt"><code>vcpkg/boost-preprocessor</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-range.txt"><code>vcpkg/boost-range</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-regex.txt"><code>vcpkg/boost-regex</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-scope-exit.txt"><code>vcpkg/boost-scope-exit</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-signals2.txt"><code>vcpkg/boost-signals2</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-smart-ptr.txt"><code>vcpkg/boost-smart-ptr</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-static-assert.txt"><code>vcpkg/boost-static-assert</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-throw-exception.txt"><code>vcpkg/boost-throw-exception</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-tuple.txt"><code>vcpkg/boost-tuple</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-type-index.txt"><code>vcpkg/boost-type-index</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-type-traits.txt"><code>vcpkg/boost-type-traits</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-typeof.txt"><code>vcpkg/boost-typeof</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-unordered.txt"><code>vcpkg/boost-unordered</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-utility.txt"><code>vcpkg/boost-utility</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-uuid.txt"><code>vcpkg/boost-uuid</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-variant.txt"><code>vcpkg/boost-variant</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-vmd.txt"><code>vcpkg/boost-vmd</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/boost-winapi.txt"><code>vcpkg/boost-winapi</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/darts-clone.txt"><code>vcpkg/darts-clone</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/gflags.txt"><code>vcpkg/gflags</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/glog.txt"><code>vcpkg/glog</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/leveldb.txt"><code>vcpkg/leveldb</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/lua.txt"><code>vcpkg/lua</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/marisa-trie.txt"><code>vcpkg/marisa-trie</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/opencc.txt"><code>vcpkg/opencc</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/rapidjson.txt"><code>vcpkg/rapidjson</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/tclap.txt"><code>vcpkg/tclap</code></a></li>
+              <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/third-party-notices/vcpkg/yaml-cpp.txt"><code>vcpkg/yaml-cpp</code></a></li>
+            </ul>
+          </details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><p>Dearward · yanhao wu</p><p><a href="mailto:BloatMonster@163.com">BloatMonster@163.com</a></p></footer>
+</body>
+</html>
