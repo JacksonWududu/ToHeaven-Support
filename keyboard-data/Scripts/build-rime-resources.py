@@ -13,7 +13,7 @@ RIME = ROOT / "ThirdParty/Rime"
 RESOURCES = ROOT / "Resources/Keyboard/Rime"
 SCHEMAS = ("toheaven_pinyin", "toheaven_zhuyin", "toheaven_quick")
 DICTIONARIES = ("pinyin_simp", "toheaven_zhuyin", "terra_pinyin",
-                "toheaven_quick", "cangjie5.base", "quick5.supplement")
+                "toheaven_quick", "cangjie5_special", "quick5.supplement")
 CHECKS = (("toheaven_pinyin", "tianqi", "天气"),
           ("toheaven_zhuyin", "su3", "你"),
           ("toheaven_zhuyin", "wu0 fu4", "天氣"),

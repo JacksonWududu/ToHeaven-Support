@@ -5,6 +5,6 @@ version: '1.0'
 sort: by_weight
 use_preset_vocabulary: true
 import_tables:
-  - cangjie5.base
+  - cangjie5_special
   - quick5.supplement
 ...

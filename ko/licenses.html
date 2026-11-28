@@ -37,11 +37,11 @@
       <article class="document" aria-label="오픈소스 라이선스">
         <section id="source"><h2>1. 파생 사전 소스 및 수정 사항</h2>
           <p>Dearward는 사전 컴파일된 읽기 전용 중국어 사전(<code>.bin</code>)과 오프라인 일본어 사전을 앱 번들에 포함해 배포합니다. 파생 Rime 스키마, 래퍼 사전, 원본 사전, 빌드 스크립트 및 고지 문서는 이 저장소의 <code>keyboard-data/</code> 디렉터리에 공개되어 있습니다(앱의 독점 소스 코드는 포함되지 않습니다).</p>
-          <p><strong>수정 사항 요약(2026-11-27):</strong></p>
+          <p><strong>수정 사항 요약(2026-11-28):</strong></p>
           <ul>
             <li><strong>Rime 스키마</strong>(<code>toheaven_pinyin.schema.yaml</code>, <code>toheaven_zhuyin.schema.yaml</code>, <code>toheaven_quick.schema.yaml</code>): 데스크톱 단축키, 역조회, 선택적 문법 모델을 제거하고 공식 대천 주음 규칙·성조 매핑(<code>zhuyin.yaml</code>) 및 속성 수미 코드 규칙(<code>quick5</code>)을 유지했습니다. 속성 Z 키 표시는 「重」으로 설정했으며, 호스트 UI 후보 선택에 맞춰 <code>express_editor</code>와 <code>speller</code>→<code>selector</code> 순서를 구성했습니다.</li>
-            <li><strong>래퍼 사전</strong>(<code>toheaven_zhuyin.dict.yaml</code>, <code>toheaven_quick.dict.yaml</code>): 최소한의 래퍼 사전을 통해 수정하지 않은 원본 사전(<code>terra_pinyin</code>, <code>cangjie5.base</code>, <code>quick5.supplement</code>)과 공용 어휘 데이터(<code>essay.txt</code>)를 가져왔습니다.</li>
-            <li><strong>AzooKey 로컬 Package 매니페스트</strong>(<code>Package.swift</code>): 일반 사전 변환 모듈(<code>KanaKanjiConverterModule</code>, <code>SwiftUtils</code>, <code>EfficientNGram</code>)만 빌드하며, 신경망 가중치, <code>llama.cpp</code>, CLI 도구, 이모지 사전은 포함하지 않습니다. 원본 매니페스트는 <code>Package.upstream.swift</code>로 보존되어 있습니다.</li>
+            <li><strong>래퍼 사전</strong>(<code>toheaven_zhuyin.dict.yaml</code>, <code>toheaven_quick.dict.yaml</code>): 최소한의 래퍼 사전을 통해 수정하지 않은 원본 사전(<code>terra_pinyin</code>, MIT 라이선스 <code>Jackchows/Cangjie5</code> <code>Cangjie5_special.txt</code> 기반의 <code>cangjie5_special</code>, <code>quick5.supplement</code>)과 공용 어휘 데이터(<code>essay.txt</code>)를 가져왔습니다.</li>
+            <li><strong>AzooKey 로컬 패키지</strong>(<code>Package.swift</code>, <code>Sources/EfficientNGram/Tokenizer.swift</code>): 일반 사전 변환 모듈(<code>KanaKanjiConverterModule</code>, <code>SwiftUtils</code>, 스텁 <code>EfficientNGram</code>)과 Apple Swift 의존성(<code>swift-algorithms</code>, <code>swift-collections</code>, <code>swift-numerics</code>)만 빌드하며, 사용하지 않는 신경망 토크나이저 의존성(<code>swift-tokenizers</code> / <code>Jinja</code>)과 토크나이저 리소스 파일은 제외했습니다. 신경망 가중치, <code>llama.cpp</code>, CLI 도구, 이모지 사전은 포함되지 않습니다. 원본 매니페스트는 <code>Package.upstream.swift</code>로 보존되어 있습니다.</li>
           </ul>
           <p><a class="contact-button" href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">GitHub에서 keyboard-data 보기</a></p>
           <p>이 사이트에서 바로 확인할 수 있는 주요 대응 소스 파일:</p>
@@ -56,7 +56,8 @@
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/toheaven_quick.dict.yaml"><code>toheaven_quick.dict.yaml</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/zhuyin.yaml"><code>zhuyin.yaml</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/terra_pinyin.dict.yaml"><code>terra_pinyin.dict.yaml</code></a></li>
-            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/cangjie5.base.dict.yaml"><code>cangjie5.base.dict.yaml</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/Cangjie5_special.txt"><code>Cangjie5_special.txt</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/Rime/source_data/cangjie5_special.dict.yaml"><code>cangjie5_special.dict.yaml</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/quick5.supplement.dict.yaml"><code>quick5.supplement.dict.yaml</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/essay.txt"><code>essay.txt</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/pinyin_simp.dict.yaml"><code>pinyin_simp.dict.yaml</code></a></li>
@@ -65,6 +66,7 @@
             <li><a href="../keyboard-data/ThirdParty/Rime/source_data/upstream/quick5.dict.yaml"><code>upstream/quick5.dict.yaml</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/Rime/versions.json"><code>ThirdParty/Rime/versions.json</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/AzooKey/Package.swift"><code>ThirdParty/AzooKey/Package.swift</code></a></li>
+            <li><a href="../keyboard-data/ThirdParty/AzooKey/Sources/EfficientNGram/Tokenizer.swift"><code>ThirdParty/AzooKey/Sources/EfficientNGram/Tokenizer.swift</code></a></li>
             <li><a href="../keyboard-data/ThirdParty/AzooKey/ToHeaven-vendor.json"><code>ThirdParty/AzooKey/ToHeaven-vendor.json</code></a></li>
           </ul>
         </section>
@@ -76,7 +78,7 @@
               <dt>저작권자</dt><dd>Copyright (c) 2014 RIME Developers; librime-xcframework contributors; librime-lua Developers; Susumu Yata; Nemanja Trifunovic; and bundled library authors</dd>
               <dt>버전 / 커밋</dt><dd><code>librime 1.17.0 (33e78140250125871856cdc5b42ddc6a5fcd3cd4) · packaging 1.17.0-pack.10.0.0 (19be74c28f92d083569a27eb7ab73ae3b54b5036)</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/librime">github.com/rime/librime</a> · <a href="https://github.com/ghostflyby/librime-xcframework/releases/tag/1.17.0-pack.10.0.0">ghostflyby/librime-xcframework (1.17.0-pack.10.0.0)</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Statically linked Chinese input engine. Merged plugins: librime-lua, librime-octagram (relicensed BSD-3-Clause in July 2026), librime-predict, logsink, varpage. Bundled C++ deps: Boost, OpenCC, LevelDB, marisa-trie (BSD-2-Clause), darts-clone (BSD-2/3-Clause), utf8-cpp, yaml-cpp, Lua 5.5, glog, gflags, RapidJSON, tclap.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/LICENSE.txt">LICENSE.txt (BSD-3-Clause)</a></li></ul></dd>
             </dl>
@@ -88,7 +90,7 @@
               <dt>저작권자</dt><dd>Gong Chen / 佛振; derived from Android Pinyin IME</dd>
               <dt>버전 / 커밋</dt><dd><code>commit 0c6861ef7420ee780270ca6d993d18d4101049d0</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-pinyin-simp">github.com/rime/rime-pinyin-simp</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Simplified Pinyin dictionary compiled offline for toheaven_pinyin.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/pinyin-simp.LICENSE.txt">pinyin-simp.LICENSE.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/pinyin-simp.AUTHORS">pinyin-simp.AUTHORS</a></li></ul></dd>
             </dl>
@@ -100,7 +102,7 @@
               <dt>저작권자</dt><dd>BYVoid / OpenCC Contributors</dd>
               <dt>버전 / 커밋</dt><dd><code>1.1.9 (s2t.json, STPhrases.ocd2, STCharacters.ocd2)</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/BYVoid/OpenCC">github.com/BYVoid/OpenCC</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Simplified-to-Traditional Chinese candidate conversion tables paired with OpenCC 1.1.9.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/opencc/copyright">opencc/copyright (Apache-2.0)</a></li></ul></dd>
             </dl>
@@ -112,7 +114,7 @@
               <dt>저작권자</dt><dd>Gong Chen / 佛振</dd>
               <dt>버전 / 커밋</dt><dd><code>commit 6085c9a38a4a728047862b33d67eee18aa86f3b9</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-bopomofo">github.com/rime/rime-bopomofo</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Da-Chien Zhuyin spelling algebra and tone mapping used by toheaven_zhuyin.schema.yaml.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.LICENSE">rime-bopomofo.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.AUTHORS">rime-bopomofo.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
             </dl>
@@ -124,7 +126,7 @@
               <dt>저작권자</dt><dd>Gong Chen / 佛振, Kunki Chiu; references CC-CEDICT published by MDBG (https://cc-cedict.org/wiki/)</dd>
               <dt>버전 / 커밋</dt><dd><code>commit 723e51bc266cf9464530c1ddedb856aa18e3da34</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-terra-pinyin">github.com/rime/rime-terra-pinyin</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Toned dictionary imported unmodified by toheaven_zhuyin.dict.yaml and compiled offline; retains CC-CEDICT / CC-BY-SA-3.0 notice.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-terra-pinyin.LICENSE">rime-terra-pinyin.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-terra-pinyin.AUTHORS">rime-terra-pinyin.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
             </dl>
@@ -136,21 +138,21 @@
               <dt>저작권자</dt><dd>Gong Chen / 佛振; derived from ibus-table by acevery (Yu Yuwei) and original work by Chu Bong-Foo / 朱邦復 (Public Domain)</dd>
               <dt>버전 / 커밋</dt><dd><code>commit 207d1efcc0dc9574510b61be861544edcf993736</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-quick">github.com/rime/rime-quick</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Quick head/tail derivation rules and quick5.supplement table imported unmodified by toheaven_quick; Z legend displayed as “重”.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-quick.LICENSE">rime-quick.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-quick.AUTHORS">rime-quick.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
             </dl>
           </div>
           <div class="component-item">
-            <h3>rime-cangjie</h3>
+            <h3>Jackchows/Cangjie5 (Cangjie5_special.txt)</h3>
             <dl class="license-meta">
-              <dt>라이선스</dt><dd>LGPL-3.0 (repository) · GPL (cangjie5.base.dict.yaml header)</dd>
-              <dt>저작권자</dt><dd>Five Cangjie Century (www.chinesecj.com), Xi Yuan / 惜緣, Gong Chen / 佛振; derived from ibus-table by acevery and original work by Chu Bong-Foo / 朱邦復 (Public Domain)</dd>
-              <dt>버전 / 커밋</dt><dd><code>commit fcb3d7dd94ac1304663d575727d24d8107f6b082</code></dd>
-              <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-cangjie">github.com/rime/rime-cangjie</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
-              <dt>참고</dt><dd>Base Cangjie 5 single-character table imported unmodified by toheaven_quick.dict.yaml. Both the repository LGPL-3.0 notice and the file header&#x27;s “License: GPL” statement are preserved verbatim.</dd>
-              <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-cangjie.LICENSE">rime-cangjie.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-cangjie.AUTHORS">rime-cangjie.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
+              <dt>라이선스</dt><dd>MIT</dd>
+              <dt>저작권자</dt><dd>Copyright (c) 2025 朱邦復（發明）/倉頡之友·馬來西亞（修訂）/倉頡五代補完計劃（修訂）</dd>
+              <dt>버전 / 커밋</dt><dd><code>commit c9b64e77951cba48bdfa5de8eaedd1a908666b9b</code></dd>
+              <dt>원본 소스</dt><dd><a href="https://github.com/Jackchows/Cangjie5">github.com/Jackchows/Cangjie5</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
+              <dt>참고</dt><dd>Base Cangjie 5 single-character table converted verbatim from Cangjie5_special.txt into cangjie5_special.dict.yaml and imported by toheaven_quick.dict.yaml.</dd>
+              <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/cangjie5-mit.LICENSE">cangjie5-mit.LICENSE (MIT)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
             </dl>
           </div>
           <div class="component-item">
@@ -160,7 +162,7 @@
               <dt>저작권자</dt><dd>Gong Chen / 佛振, Kunki Chiu, ksqsf</dd>
               <dt>버전 / 커밋</dt><dd><code>commit d95eeae056df429ecf993038c325a216f0b28c5b</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/rime/rime-essay">github.com/rime/rime-essay</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
               <dt>참고</dt><dd>Shared preset vocabulary and word frequencies used unmodified when compiling toheaven_zhuyin and toheaven_quick.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-essay.LICENSE">rime-essay.LICENSE (LGPL-3.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GPL-3.0.txt</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-essay.AUTHORS">rime-essay.AUTHORS</a></li><li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">DATA_NOTICES.md</a></li></ul></dd>
             </dl>
@@ -174,8 +176,8 @@
               <dt>저작권자</dt><dd>Copyright (c) 2023 Miwa / Ensan</dd>
               <dt>버전 / 커밋</dt><dd><code>v0.11.2 (80b8204f1cdfb364bb2ed355cf52c7ebb2519a0c)</code></dd>
               <dt>원본 소스</dt><dd><a href="https://github.com/azooKey/AzooKeyKanaKanjiConverter">github.com/azooKey/AzooKeyKanaKanjiConverter</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
-              <dt>참고</dt><dd>Japanese romaji-to-kana and kana-kanji conversion engine in ordinary dictionary mode (no neural weights or personal learning).</dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
+              <dt>참고</dt><dd>Japanese romaji-to-kana and kana-kanji conversion engine in ordinary dictionary mode. Neural tokenizer dependencies and tokenizer resource files are excluded.</dd>
               <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/AzooKeyKanaKanjiConverter.LICENSE">AzooKeyKanaKanjiConverter.LICENSE (MIT)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/THIRD-PARTY-NOTICES.md">Japanese THIRD-PARTY-NOTICES.md</a></li></ul></dd>
             </dl>
           </div>
@@ -193,33 +195,22 @@
           <div class="component-item">
             <h3>Swift Package Dependencies (AzooKey)</h3>
             <dl class="license-meta">
-              <dt>라이선스</dt><dd>Apache-2.0 · MIT</dd>
-              <dt>저작권자</dt><dd>Apple Inc. (swift-algorithms 1.2.1, swift-collections 1.1.4, swift-numerics 1.1.1); Hugging Face SAS / ensan-hcl (swift-tokenizers 0.0.1); John Mai (Jinja 1.1.2)</dd>
-              <dt>버전 / 커밋</dt><dd><code>swift-algorithms 1.2.1 · swift-collections 1.1.4 · swift-numerics 1.1.1 · swift-tokenizers 0.0.1 · Jinja 1.1.2</code></dd>
-              <dt>원본 소스</dt><dd><a href="https://github.com/apple/swift-algorithms">swift-algorithms</a> · <a href="https://github.com/apple/swift-collections">swift-collections</a> · <a href="https://github.com/apple/swift-numerics">swift-numerics</a> · <a href="https://github.com/ensan-hcl/swift-tokenizers">swift-tokenizers</a> · <a href="https://github.com/johnmai-dev/Jinja">Jinja</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
-              <dt>참고</dt><dd>Compiled Swift package dependencies pinned in ThirdParty/AzooKey/ToHeaven-vendor.json.</dd>
-              <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-algorithms.LICENSE.txt">swift-algorithms (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-collections.LICENSE.txt">swift-collections (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-numerics.LICENSE.txt">swift-numerics (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-tokenizers.LICENSE">swift-tokenizers (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/Jinja.LICENSE">Jinja (MIT)</a></li></ul></dd>
-            </dl>
-          </div>
-          <div class="component-item">
-            <h3>ku-nlp/gpt2-small-japanese-char (Tokenizer Files)</h3>
-            <dl class="license-meta">
-              <dt>라이선스</dt><dd>CC-BY-SA-4.0</dd>
-              <dt>저작권자</dt><dd>Kyoto University NLP Lab (ku-nlp)</dd>
-              <dt>버전 / 커밋</dt><dd><code>Unchanged tokenizer configuration bundled via AzooKey v0.11.2 (no neural model weights)</code></dd>
-              <dt>원본 소스</dt><dd><a href="https://huggingface.co/ku-nlp/gpt2-small-japanese-char">huggingface.co/ku-nlp/gpt2-small-japanese-char</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></dd>
-            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">ToHeaven-Support / keyboard-data</a></dd>
-              <dt>참고</dt><dd>Unmodified tokenizer files bundled by AzooKey&#x27;s EfficientNGram module. No neural model weights are bundled, downloaded, or loaded.</dd>
-              <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/THIRD-PARTY-NOTICES.md">Japanese THIRD-PARTY-NOTICES.md</a></li><li><a href="../keyboard-data/ThirdParty/AzooKey/tokenizer/tokenizer_config.json">tokenizer_config.json</a></li></ul></dd>
+              <dt>라이선스</dt><dd>Apache-2.0</dd>
+              <dt>저작권자</dt><dd>Apple Inc. (swift-algorithms 1.2.1, swift-collections 1.1.4, swift-numerics 1.1.1)</dd>
+              <dt>버전 / 커밋</dt><dd><code>swift-algorithms 1.2.1 · swift-collections 1.1.4 · swift-numerics 1.1.1</code></dd>
+              <dt>원본 소스</dt><dd><a href="https://github.com/apple/swift-algorithms">swift-algorithms</a> · <a href="https://github.com/apple/swift-collections">swift-collections</a> · <a href="https://github.com/apple/swift-numerics">swift-numerics</a></dd>
+            <dt>파생 소스</dt><dd><a href="https://github.com/JacksonWududu/ToHeaven-Support/tree/main/keyboard-data">Dearward keyboard-data (GitHub)</a></dd>
+              <dt>참고</dt><dd>Compiled Apple Swift package dependencies pinned in ThirdParty/AzooKey/ToHeaven-vendor.json.</dd>
+              <dt>보존된 고지 문서</dt><dd><ul class="notice-links"><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-algorithms.LICENSE.txt">swift-algorithms (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-collections.LICENSE.txt">swift-collections (Apache-2.0)</a></li><li><a href="../keyboard-data/Resources/Keyboard/Japanese/licenses/swift-numerics.LICENSE.txt">swift-numerics (Apache-2.0)</a></li></ul></dd>
             </dl>
           </div>
         </section>
         <section id="texts"><h2>4. 라이선스 전문 및 포함된 고지 문서</h2>
-          <p>GNU GPL v3.0, GNU LGPL v3.0, Apache-2.0, BSD-3-Clause, MIT 전문과 원본 <code>AUTHORS</code> 및 정적 링크된 C++ 의존 라이브러리 고지 문서는 앱 번들과 아래 링크에 원문 그대로 보존되어 있습니다:</p>
+          <p>GNU GPL v3.0(LGPLv3에 포함되는 조항), GNU LGPL v3.0, Apache-2.0, BSD-3-Clause, MIT 전문과 원본 <code>AUTHORS</code> 및 정적 링크된 C++ 의존 라이브러리 고지 문서는 앱 번들과 아래 링크에 원문 그대로 보존되어 있습니다:</p>
           <ul>
-            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GNU General Public License v3.0 (GPL-3.0.txt)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/GPL-3.0.txt">GNU General Public License v3.0 (GPL-3.0.txt, incorporated by LGPLv3)</a></li>
             <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/rime-bopomofo.LICENSE">GNU Lesser General Public License v3.0 (LGPL-3.0)</a></li>
+            <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/cangjie5-mit.LICENSE">Jackchows/Cangjie5 MIT License (cangjie5-mit.LICENSE)</a></li>
             <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/DATA_NOTICES.md">Rime Data Notices &amp; Modifications (DATA_NOTICES.md)</a></li>
             <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/THIRD_PARTY_NOTICES.md">librime &amp; Merged Plugins Notices (THIRD_PARTY_NOTICES.md)</a></li>
             <li><a href="../keyboard-data/Resources/Keyboard/Rime/licenses/LICENSE.txt">librime-xcframework BSD-3-Clause License (LICENSE.txt)</a></li>

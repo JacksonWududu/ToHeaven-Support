@@ -11,15 +11,6 @@
   },
   "swift_dependencies": [
     {
-      "identity": "jinja",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/johnmai-dev/Jinja",
-      "state": {
-        "revision": "31c4dd39bcdc07eaa42a384bdc88ea599022b800",
-        "version": "1.1.2"
-      }
-    },
-    {
       "identity": "swift-algorithms",
       "kind": "remoteSourceControl",
       "location": "https://github.com/apple/swift-algorithms",
@@ -45,19 +36,11 @@
         "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
         "version": "1.1.1"
       }
-    },
-    {
-      "identity": "swift-tokenizers",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/ensan-hcl/swift-tokenizers",
-      "state": {
-        "revision": "4a606f66e0cc4d7d9f0197649e812f7fc86a4c34",
-        "version": "0.0.1"
-      }
     }
   ],
   "build_changes": [
-    "Local Package.swift builds only converter, SwiftUtils and EfficientNGram with fixed ordinary dependencies; upstream manifest retained as Package.upstream.swift.",
-    "No Zenzai traits, model weights, llama framework, SwiftyMarisa or emoji dictionary are included."
+    "Local Package.swift builds only KanaKanjiConverterModule, SwiftUtils, and stub EfficientNGram with Apple Swift package dependencies; upstream manifest retained as Package.upstream.swift.",
+    "Guarded EfficientNGram/Tokenizer.swift behind #if canImport(SwiftyMarisa) && Zenzai (matching Inference.swift and Trainer.swift) and removed the unused swift-tokenizers / Jinja dependencies and ku-nlp tokenizer resource bundle.",
+    "No Zenzai traits, model weights, tokenizer files, llama framework, SwiftyMarisa, or emoji dictionary are included."
   ]
 }

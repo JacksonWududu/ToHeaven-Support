@@ -64,14 +64,14 @@
     "license_notes": "Repository LGPL-3.0; see retained original AUTHORS and LICENSE."
   },
   "cangjie": {
-    "source": "https://github.com/rime/rime-cangjie",
-    "commit": "fcb3d7dd94ac1304663d575727d24d8107f6b082",
+    "source": "https://github.com/Jackchows/Cangjie5",
+    "commit": "c9b64e77951cba48bdfa5de8eaedd1a908666b9b",
     "files": {
-      "ThirdParty/Rime/source_data/cangjie5.base.dict.yaml": "0b7a801720bbf04cea06c55577c159e2e67b9bbb763bf00026a8520497772799",
-      "ThirdParty/Rime/source_data/rime-cangjie.AUTHORS": "fdc15be409ae8776d516385da6f9e021b49f98fa58d3c610c11227f0d8ba35bb",
-      "ThirdParty/Rime/source_data/rime-cangjie.LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+      "ThirdParty/Rime/source_data/Cangjie5_special.txt": "5b90d22f498e21e2235e2edfe3b6ec7f060368e466e7608c95efe72275a13b7e",
+      "ThirdParty/Rime/source_data/cangjie5_special.dict.yaml": "6482d63de9d5c5825a6742c375f6547dae8aac105ebb9a0e7dac07502367749f",
+      "ThirdParty/Rime/source_data/cangjie5-mit.LICENSE": "cf2746abe0b37ba14fb0e735eb868d418e4d335b9040887f579da958f95ffa77"
     },
-    "license_notes": "Repository LGPL-3.0; cangjie5.base.dict.yaml additionally states License: GPL without a version."
+    "license_notes": "MIT License (Jackchows/Cangjie5); Cangjie5_special.txt converted verbatim to Rime dict YAML without GPL header."
   },
   "essay": {
     "source": "https://github.com/rime/rime-essay",

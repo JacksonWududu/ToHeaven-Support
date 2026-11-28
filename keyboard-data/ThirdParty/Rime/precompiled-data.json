@@ -26,20 +26,20 @@
       "sha256": "89c762537fe0b1a15478c13755a8ce9c2cdcc3777c62163bdb5c688cb7726dc6"
     },
     "toheaven_quick.prism.bin": {
-      "bytes": 1379832,
-      "sha256": "af5f4ee8c753e59f9a9bdbb8d39c96d831ebb022346079b99e494a9a7806b3a7"
+      "bytes": 1657928,
+      "sha256": "23a5211ac64422deff4bde964f1f2f22e756c4c4c101b16994db08874937bae9"
     },
     "toheaven_quick.reverse.bin": {
-      "bytes": 231080,
-      "sha256": "dd5652dec4bd02898f3d7dde3ed50b452dcb26b20bb883928771005317f7f8d6"
+      "bytes": 266680,
+      "sha256": "852c4593f019af54f1d2d99703d5e1605df7640c2c157e74e7a753bf254c58eb"
     },
     "toheaven_quick.schema.yaml": {
       "bytes": 1013,
       "sha256": "de036098ff32ec90e363a7ee16d57cc8d753f04fa8e32d172075ab228d2095c8"
     },
     "toheaven_quick.table.bin": {
-      "bytes": 17638292,
-      "sha256": "3b6e965f5d467a38ba61871eae32f47d487dd7d5f70615fa15652adaf7468cf2"
+      "bytes": 22170248,
+      "sha256": "bd1edbc395bf95d048a2af6e16161f01a086ad6bfbec41d1c166b1cb359e9957"
     },
     "toheaven_zhuyin.prism.bin": {
       "bytes": 359552,
