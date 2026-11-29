@@ -51,7 +51,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 本次只准备本地网站，不创建远程仓库、不上传 App 源码、不发布网页。
 
-1. 为本项目的独立本地 Git 仓库配置专用 GitHub 远程仓库；仅上传本网站文件，不上传同级 ToHeaven App 工程。
+1. 为本项目的独立本地 Git 仓库配置专用 GitHub 远程仓库；仅上传本网站文件，不上传同级 Dearward App 工程。
 2. 将网站文件提交到该仓库的 `main` 分支。
 3. 仓库 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**。
 4. 分支选择 **main**，目录选择 **/ (root)**，保存。`.nojekyll` 保证按静态文件发布。

@@ -9,7 +9,7 @@ are included in this directory. Exact source revisions are recorded in
 ThirdParty/AzooKey/ToHeaven-vendor.json in the corresponding source
 distribution.
 
-ToHeaven builds AzooKeyKanaKanjiConverter in ordinary dictionary mode only:
+Dearward builds AzooKeyKanaKanjiConverter in ordinary dictionary mode only:
 EfficientNGram's unused neural tokenizer dependency (swift-tokenizers / Jinja)
 and its ku-nlp/gpt2-small-japanese-char tokenizer resource bundle are excluded.
 No neural model weights or tokenizer files are bundled, downloaded, or loaded.

@@ -1,4 +1,4 @@
-# Dearward / ToHeaven Rime data notices
+# Dearward Rime data notices
 
 The native Rime engine retains its separate notices in `THIRD_PARTY_NOTICES.md`.
 The following input data is compiled into the bundled read-only dictionaries.
